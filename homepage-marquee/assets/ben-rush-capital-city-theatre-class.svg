@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-labelledby="title description">
+  <title id="title">Half-day improv class taught by Ben Rush</title>
+  <desc id="description">A Capital City Theatre class. Register through Capital City Theatre.</desc>
+  <!-- Editable typography poster clearly credits the instructor and hosting theatre. -->
+  <rect width="800" height="640" fill="#FFE974"/>
+  <rect x="24" y="24" width="752" height="592" rx="20" fill="none" stroke="#BD005B" stroke-width="5"/>
+  <g fill="#171717" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="900">
+    <text x="400" y="90" font-size="29" letter-spacing="2">CAPITAL CITY THEATRE</text>
+    <text x="400" y="190" font-size="67">HALF-DAY IMPROV</text>
+    <text x="400" y="274" font-size="76">CLASS</text>
+    <text x="400" y="340" font-size="30" fill="#BD005B">TAUGHT BY BEN RUSH</text>
+  </g>
+</svg>
