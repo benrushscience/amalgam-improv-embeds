@@ -5,9 +5,9 @@
   "sourceMetadata": {
     "baseId": "appvJnNJbdcXwWSho",
     "tableId": "tbl6UOfqTYzWngSMU",
-    "recordCountAtContentChange": 22
+    "recordCountAtContentChange": 26
   },
-  "contentUpdatedAt": "2026-11-17T04:47:19+00:00",
+  "contentUpdatedAt": "2026-11-28T15:16:14+00:00",
   "resources": [
     {
       "name": "Comedy Bang Bang: The Podcast",
@@ -250,6 +250,50 @@
       "platform": "Apple Podcasts",
       "id": "recB7jXsZl4WlLVEv",
       "sortOrder": 22.0
+    },
+    {
+      "name": "Anna and Isabella Do Improv",
+      "category": "Entertainment + Fun",
+      "feedUrl": "https://anchor.fm/s/ffe4c550/podcast/rss",
+      "artworkUrl": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/42831828/42831828-1758737245700-e95870f7f7237.jpg",
+      "podcastUrl": "https://podcasts.apple.com/us/podcast/anna-and-isabella-do-improv/id1790716733",
+      "description": "Los Angeles improvisers Anna Bezahler and Isabella Escalante try a different improv format each week, performing as a duo or bringing in a guest. Produced by Mark David Christenson, Bezahler, and Escalante.",
+      "platform": "Apple Podcasts",
+      "id": "recovtyChJArNHUng",
+      "sortOrder": 23.0
+    },
+    {
+      "name": "The Dead Authors Podcast",
+      "category": "Entertainment + Fun",
+      "feedUrl": "https://rss.libsyn.com/shows/33799/destinations/76991.xml",
+      "artworkUrl": "https://static.libsyn.com/p/assets/9/6/d/a/96da81c415a1076d/DALogo-v2.jpg",
+      "podcastUrl": "https://podcasts.apple.com/us/podcast/the-dead-authors-podcast/id466763834",
+      "description": "Paul F. Tompkins plays H.G. Wells, who uses his time machine to interview historical authors portrayed by improvisers.",
+      "platform": "Apple Podcasts",
+      "id": "recV5MvJ4hvPzXBz3",
+      "sortOrder": 24.0
+    },
+    {
+      "name": "Adventuring Academy",
+      "category": "Learning + Resources",
+      "feedUrl": "https://www.spreaker.com/show/3329965/episodes/feed",
+      "artworkUrl": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/8942ac21fe4d88236adb6360dad4bc5c.jpg",
+      "podcastUrl": "https://podcasts.apple.com/us/podcast/adventuring-academy/id1451664927",
+      "description": "Brennan Lee Mulligan talks with guests about improvising at the tabletop, building characters, and collaborating on stories.",
+      "platform": "Apple Podcasts",
+      "id": "recIc8a92FQSsEei7",
+      "sortOrder": 25.0
+    },
+    {
+      "name": "The Brett DeMott Show with Buddy",
+      "category": "Entertainment + Fun",
+      "feedUrl": "https://feeds.acast.com/public/shows/64220f82c594890011c35f94",
+      "artworkUrl": "https://assets.pippa.io/shows/64220f82c594890011c35f94/1707384987589-3a51fabd752d5f1373c06a7206d389d2.jpeg",
+      "podcastUrl": "https://podcasts.apple.com/us/podcast/the-brett-demott-show-with-buddy/id1679727805",
+      "description": "Jon Mackey and David Brown play radio hosts who riff on strange headlines and interview comedian guests improvising as characters from the news.",
+      "platform": "Apple Podcasts",
+      "id": "recQBho4njGHxk58K",
+      "sortOrder": 26.0
     }
   ]
 }
