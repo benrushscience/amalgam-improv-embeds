@@ -448,7 +448,6 @@
   }
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 
 <script>
   (function () {
@@ -843,13 +842,6 @@
     }
 
     function loadGroupData() {
-      if (!window.Papa) {
-        feedbackElement.textContent = 'Could not load the CSV parser library.';
-        renderEmptyState('Could not load the CSV parser library.');
-        summaryElement.textContent = '0 shown / 0 total';
-        return;
-      }
-
       fetch(MAP_DATA_URL, { cache: 'no-store' })
         .then(function (response) {
           return response.text();

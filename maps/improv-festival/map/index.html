@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet.fullscreen/Control.FullScreen.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.fullscreen@5.3.3/dist/Control.FullScreen.css" />
 
 <h2 style="text-align:center; margin:0 0 8px;">Improv Festival Map</h2>
 
@@ -479,8 +479,8 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="https://unpkg.com/leaflet.fullscreen/Control.FullScreen.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://unpkg.com/leaflet.fullscreen@5.3.3/dist/Control.FullScreen.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.7.1/papaparse.min.js"></script>
 
 <script>
   // Base map setup
@@ -496,8 +496,8 @@
     { attribution: '&copy; OpenStreetMap & CARTO' }
   );
 
-  if (L.control && typeof L.control.fullscreen === 'function') {
-    L.control.fullscreen({ position: 'topleft' }).addTo(map);
+  if (L.Control && typeof L.Control.FullScreen === 'function') {
+    new L.Control.FullScreen({ position: 'topleft' }).addTo(map);
   } else {
     console.warn('Fullscreen plugin not available; continuing without fullscreen.');
   }
