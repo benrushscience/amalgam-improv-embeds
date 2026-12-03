@@ -460,6 +460,7 @@
       'Camp',
       'Comedy Club',
       'Other',
+      'School',
       'Theater',
       'Troupe/Act/Team'
     ];
@@ -512,7 +513,7 @@
     }
 
     // Category cells can contain multiple comma-separated values.
-    // Keep each category as a separate value for dropdown options while using contains-style matching for filtering.
+    // Match complete tags so School stays distinct from other categories.
     function splitCategories(value) {
       return String(value || '')
         .split(',')
@@ -528,14 +529,9 @@
       const normalizedSelectedCategory = normalizeCategoryValue(selectedCategory);
       if (!normalizedSelectedCategory) return true;
 
-      const normalizedCategoryText = normalizeCategoryValue(group.category);
-      if (normalizedCategoryText.includes(normalizedSelectedCategory)) {
-        return true;
-      }
-
-      return (group.categoryList || []).some(function (category) {
-        return normalizeCategoryValue(category).includes(normalizedSelectedCategory);
-      });
+      return (group.categoryList || []).some(category =>
+        normalizeCategoryValue(category) === normalizedSelectedCategory
+      );
     }
 
     function uniqueSorted(values) {
