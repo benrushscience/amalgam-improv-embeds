@@ -7,7 +7,7 @@
     "tableId": "tblWG12Sv7Ur3Wqv8",
     "recordCountAtContentChange": 57
   },
-  "contentUpdatedAt": "2026-11-17T04:53:29+00:00",
+  "contentUpdatedAt": "2026-12-17T04:32:25+00:00",
   "resources": [
     {
       "name": "The Second City",
@@ -380,11 +380,12 @@
       "channelId": "UCEx-w7A7yipx6eFx5S0P-Vg",
       "channelUrl": "https://www.youtube.com/channel/UCEx-w7A7yipx6eFx5S0P-Vg",
       "uploadsPlaylistUrl": "https://www.youtube.com/playlist?list=UUEx-w7A7yipx6eFx5S0P-Vg",
-      "category": "Comedy Theater",
+      "category": "Independent Group",
       "description": "Los Angeles improvised comedy show channel with recent guest-driven episodes and performance clips for studying premise, host dynamics, and fast choices.",
       "id": "recYfpN0hdnnfGNYC",
       "sortOrder": 29.0,
       "improvVideoType": [
+        "Set",
         "Short"
       ]
     },
