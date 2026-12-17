@@ -31,7 +31,7 @@
       if (kind === "watch") {
         if (!/^UC[A-Za-z0-9_-]{22}$/.test(row.channelId) || !Array.isArray(row.improvVideoType) ||
             !row.improvVideoType.length || row.improvVideoType.some((value) => !["Set", "Short", "Sketch", "Podcast"].includes(value)) ||
-            !["", "Improv Theater / Training Center", "Comedy Theater", "Other"].includes(row.category)) {
+            !["", "Improv Theater / Training Center", "Comedy Theater", "Independent Group", "Other"].includes(row.category)) {
           throw new Error("Invalid Watch source");
         }
       } else if (!["Entertainment + Fun", "Learning + Resources"].includes(row.category) || !row.feedUrl) {

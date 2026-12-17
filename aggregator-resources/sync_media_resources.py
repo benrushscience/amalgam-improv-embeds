@@ -34,7 +34,7 @@ FIELDS = {
 }
 VIDEO_TYPES = {"Set", "Short", "Sketch", "Podcast"}
 LISTEN_CATEGORIES = {"Entertainment + Fun", "Learning + Resources"}
-WATCH_CATEGORIES = {"", "Improv Theater / Training Center", "Comedy Theater", "Other"}
+WATCH_CATEGORIES = {"", "Improv Theater / Training Center", "Comedy Theater", "Independent Group", "Other"}
 
 
 def fetch_records(kind, config, token, request=common.request_json):
