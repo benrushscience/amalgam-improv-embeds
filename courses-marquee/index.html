@@ -14,15 +14,25 @@
 
     * { box-sizing: border-box; }
 
-    body { margin: 0; }
+    body { margin: 0; padding: 16px 0 24px; }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    section + section { margin-top: 36px; }
 
     .marquee {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 380px));
+      justify-content: center;
       gap: 20px;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 8px;
+      padding: 10px 16px;
     }
 
     /* Each product image and card share a 1:1 presentation area. */
@@ -68,10 +78,23 @@
       transition: transform 280ms ease, filter 280ms ease;
     }
 
-    .card:hover img,
+    a.card:hover img,
     .card:focus-visible img { filter: saturate(1.15); transform: scale(1.06); }
 
-    .card:hover { transform: translateY(-4px); }
+    a.card:hover { transform: translateY(-4px); }
+
+    /* Keep both black schedule bands visible on the future artwork. */
+    .future-card::after { display: none; }
+    .future-card .registration {
+      position: absolute;
+      inset: auto 0 20%;
+      background: #1c1720ed;
+      border-top: 2px solid #ffe974;
+      color: #ffe974;
+      font: 700 clamp(15px, 2vw, 19px)/1.3 Arimo, Arial, sans-serif;
+      text-align: center;
+      padding: 9px 0;
+    }
 
     .card:focus-visible { outline: 3px solid #ffe974; outline-offset: 5px; }
 
@@ -157,10 +180,12 @@
     @media (max-width: 700px) {
       .marquee {
         display: flex;
+        justify-content: flex-start;
         gap: 20px;
         overflow-x: auto;
         padding: 8px 8px 14px;
         scroll-snap-type: x mandatory;
+        scroll-padding-inline: 8px;
         scrollbar-width: thin;
       }
 
@@ -192,7 +217,25 @@
   </style>
 </head>
 <body>
-  <section class="marquee" id="marquee" aria-label="Available Amalgam Improv courses"></section>
+  <section aria-labelledby="current-heading">
+    <h2 id="current-heading">Current Courses</h2>
+    <div class="marquee" id="marquee"></div>
+  </section>
+
+  <!-- Manually remove each placeholder when its registration opens. -->
+  <section aria-labelledby="future-heading">
+    <h2 id="future-heading">Future Courses</h2>
+    <div class="marquee">
+      <article class="card future-card">
+        <img src="april-level-1.png" alt="Level 1 — Longform Fundamentals, late Saturday mornings, starts April 10">
+        <span class="registration">Register in February</span>
+      </article>
+      <article class="card future-card">
+        <img src="april-level-2.png" alt="Level 2 — Deep Scenework, late Sunday mornings, starts April 11">
+        <span class="registration">Register in February</span>
+      </article>
+    </div>
+  </section>
 
   <script>
     // This block is refreshed by the daily Squarespace marquee task. It contains
