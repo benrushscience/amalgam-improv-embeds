@@ -51,7 +51,7 @@
       animation: neon-breath 4.5s ease-in-out infinite;
     }
 
-    .card:nth-child(2) {
+    .card:nth-child(even) {
       border-color: #ffe974;
       box-shadow: 0 0 0 3px #bd005b, 0 0 13px rgb(255 233 116 / 0.9), 0 0 28px rgb(255 233 116 / 0.56);
       animation-name: neon-breath-yellow;
@@ -84,7 +84,8 @@
     a.card:hover { transform: translateY(-4px); }
 
     /* Keep both black schedule bands visible on the future artwork. */
-    .future-card::after { display: none; }
+    .future-card::after,
+    .catalog .card::after { display: none; }
     .future-card .registration {
       position: absolute;
       inset: auto 0 20%;
@@ -177,6 +178,15 @@
       50% { box-shadow: 0 0 0 3px #bd005b, 0 0 19px rgb(255 233 116 / 1), 0 0 36px rgb(255 233 116 / 0.72); }
     }
 
+    /* Center a lone final card at the same width as the two-column rows. */
+    @media (min-width: 701px) {
+      .catalog .card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - 20px) / 2);
+      }
+    }
+
     @media (max-width: 700px) {
       .marquee {
         display: flex;
@@ -237,6 +247,40 @@
     </div>
   </section>
 
+  <!-- The undated catalog is independent of the daily Squarespace product list. -->
+  <section aria-labelledby="catalog-heading">
+    <h2 id="catalog-heading">Course Catalog</h2>
+    <div class="marquee catalog" role="list">
+      <div class="card" role="listitem">
+        <img src="catalog/level-0.png" alt="Level 0 — Intro to Longform Improv">
+      </div>
+      <div class="card" role="listitem">
+        <img src="catalog/level-1.png" alt="Level 1 — Longform Fundamentals">
+      </div>
+      <div class="card" role="listitem">
+        <img src="catalog/level-2.png" alt="Level 2 — Deep Scenework">
+      </div>
+      <div class="card" role="listitem">
+        <img src="catalog/level-3.png" alt="Level 3 — Exploration and Heightening">
+      </div>
+      <div class="card" role="listitem">
+        <img src="catalog/level-4.png" alt="Level 4 — Longform Forms">
+      </div>
+      <div class="card" role="listitem">
+        <img src="catalog/game-intro.png" alt="Intro to Game of the Scene — Advanced Course">
+      </div>
+      <div class="card" role="listitem">
+        <img src="catalog/game-advanced.png" alt="Advanced Game of the Scene — Advanced Course">
+      </div>
+      <div class="card" role="listitem">
+        <img src="catalog/game-harold.png" alt="Game of the Scene Harold — Advanced Course">
+      </div>
+      <div class="card" role="listitem">
+        <img src="catalog/premise-menace.png" alt="Premise Menace — Premise Pulling Course, Advanced Course">
+      </div>
+    </div>
+  </section>
+
   <script>
     // This block is refreshed by the daily Squarespace marquee task. It contains
     // only public course products dated today or later, each with square artwork.
@@ -274,6 +318,17 @@
         </span>
       </a>
     `).join("");
+
+    // Let the Squarespace iframe follow the grid height as cards or widths change.
+    if (window.parent !== window) {
+      const resizeObserver = new ResizeObserver(() => {
+        window.parent.postMessage({
+          type: "amalgam-courses-height",
+          height: Math.ceil(document.body.getBoundingClientRect().height)
+        }, "*");
+      });
+      resizeObserver.observe(document.body);
+    }
   </script>
 </body>
 </html>
