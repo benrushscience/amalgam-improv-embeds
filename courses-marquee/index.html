@@ -178,17 +178,15 @@
       50% { box-shadow: 0 0 0 3px #bd005b, 0 0 19px rgb(255 233 116 / 1), 0 0 36px rgb(255 233 116 / 0.72); }
     }
 
-    /* Center a lone final card at the same width as the two-column rows. */
-    @media (min-width: 701px) {
-      .catalog .card:last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-        justify-self: center;
-        width: calc((100% - 20px) / 2);
-      }
+    /* Three square catalog cards span the same width as two offering cards. */
+    .marquee.catalog {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 812px;
+      gap: clamp(10px, 2.5vw, 20px);
     }
 
     @media (max-width: 700px) {
-      .marquee {
+      .marquee:not(.catalog) {
         display: flex;
         justify-content: flex-start;
         gap: 20px;
@@ -199,7 +197,11 @@
         scrollbar-width: thin;
       }
 
-      .card {
+      .catalog {
+        padding-inline: 8px;
+      }
+
+      .marquee:not(.catalog) .card {
         flex: 0 0 min(82vw, 350px);
         scroll-snap-align: start;
       }
