@@ -42,10 +42,6 @@
     .tab:hover { background: #f1eeea; }
     .tab[aria-selected="true"] { background: var(--yellow); color: var(--ink); }
     .panel { margin-top: 34px; }
-    .schedule { background: var(--yellow); border-left: 4px solid var(--ink); padding: 17px 22px; margin-bottom: 30px; }
-    .schedule p { font-size: 14px; }
-    .schedule strong { font-weight: 700; }
-    .schedule .schedule-note { margin-top: 5px; font-size: 12px; }
     .content-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 48px; }
     .section-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
     h2 { font-size: 30px; }
@@ -92,7 +88,6 @@
       .panel { margin-top: 27px; }
       .section-heading { flex-wrap: wrap; gap: 4px 12px; }
       h2 { font-size: 28px; }
-      .schedule { padding: 14px 16px; }
     }
   </style>
 </head>
@@ -120,10 +115,6 @@
     </div>
 
     <section class="panel" id="events-panel" role="tabpanel" aria-labelledby="tab-workshops" tabindex="0">
-      <aside class="schedule" id="jam-schedule" aria-label="Jam schedule" hidden>
-        <p><strong>Our Thursday rhythm:</strong> Open Jams on most Thursdays. Femme Jams on the fourth Thursday. Special Jams on the fifth Thursday.</p>
-        <p class="schedule-note">Check the upcoming dates below for scheduled events, themes, and any exceptions.</p>
-      </aside>
       <div class="content-grid">
         <section aria-labelledby="events-heading">
           <div class="section-heading"><h2 id="events-heading">Upcoming workshops</h2></div>
@@ -159,8 +150,8 @@
       ],
       jams: [
         ['I’ve never done improv. Can I come?', 'Yes! Open Jams and Femme Jams welcome first-timers. Facilitators explain the games and help everyone join in. Special Jams have their own themes and formats, so check the event description to find out what to expect.'],
-        ['Which jam should I choose?', 'Open Jams are open to everyone. Femme Jams center femme-identifying improvisers and are facilitated by femme improvisers. Both welcome all experience levels. Fifth-Thursday Special Jams offer a changing theme or format, such as Costume & Jammy Jam.'],
-        ['When do the different jams happen?', 'The fourth Thursday of each month is for Femme Jams, and fifth Thursdays are for Special Jams. Other scheduled jams are Open Jams. Use the event listings for confirmed dates and any schedule exceptions.'],
+        ['Which jam should I choose?', 'Open Jams are open to everyone. Femme Jams center femme-identifying improvisers and are facilitated by femme improvisers. Both welcome all experience levels. Special Jams offer a changing theme or format, such as Costume & Jammy Jam.'],
+        ['When do the different jams happen?', 'All jams currently scheduled for 2027 are Open Jams. We schedule Femme Jams periodically, with no fixed monthly date. Check the upcoming jam listings for dates and details.'],
         ['Do I need a ticket?', 'Tickets are required for Open Jams and Femme Jams and cost $5. These jams are capped at 14 people so everyone has time to play. Check each Special Jam’s listing for its price, capacity, and registration details.'],
         ['What if I show up alone?', 'That’s very common. You don’t need a team or a partner. The facilitator welcomes the group and helps people connect through games and scenes.'],
         ['Will I have to perform for an audience?', 'Open Jams and Femme Jams are participatory sessions, not public shows. You’ll play with other people in the room in a supportive setting. For Special Jams, check the listing for the format.'],
@@ -189,7 +180,6 @@
       });
       frames.forEach(frame => { frame.hidden = frame.id !== `feed-${view}`; });
       byId('events-panel').setAttribute('aria-labelledby', `tab-${view}`);
-      byId('jam-schedule').hidden = view !== 'jams';
       byId('events-heading').textContent = `Upcoming ${view}`;
       byId('faq-heading').textContent = view === 'jams' ? 'Jam FAQs' : 'Workshop FAQs';
       if (updateHash) history.replaceState(null, '', `#${view}`);
