@@ -127,6 +127,21 @@
     const maxEventsToShow = 200;
     const defaultEventDurationMinutes = 120;
     const maxDaysInAdvanceToShow = 91;
+    const jamTicketWindowDays = 35;
+
+    // Count Madison calendar days, even across daylight saving changes and UTC midnight.
+    const madisonDate = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric'
+    });
+
+    function madisonDayNumber(date) {
+      const parts = Object.fromEntries(madisonDate.formatToParts(date).map(part => [part.type, part.value]));
+      return Date.UTC(parts.year, parts.month - 1, parts.day) / 86400000;
+    }
+
+    function jamTicketsPending(categories, start, today) {
+      return categories.includes('jam') && madisonDayNumber(start) - today > jamTicketWindowDays;
+    }
 
     // Only allow Workshops + Jams
     // The parent tab selects a type; event content and rendering stay unchanged.
@@ -233,6 +248,7 @@
       .then(xml => new DOMParser().parseFromString(xml, 'text/xml'))
       .then(doc => {
         const now = new Date();
+        const today = madisonDayNumber(now);
         const latestEventDate = new Date(
           now.getTime() + maxDaysInAdvanceToShow * 24 * 60 * 60 * 1000
         );
@@ -252,7 +268,9 @@
 
           const end = new Date(pubDate.getTime() + defaultEventDurationMinutes * 60000);
 
-          return { title, link, pubDate, end, cleanDesc };
+          // Keep future jams on the calendar, but omit unreleased shop URLs from both outputs.
+          const ticketsPending = jamTicketsPending(categories, pubDate, today);
+          return { title, link: ticketsPending ? '' : link, pubDate, end, cleanDesc, ticketsPending };
         }).filter(Boolean);
 
         items.sort((a, b) => a.pubDate - b.pubDate);
@@ -268,6 +286,7 @@
             <div class="event">
               <h3>${ev.title}</h3>
               ${ev.cleanDesc ? `<div>${ev.cleanDesc}</div>` : ''}
+              ${ev.ticketsPending ? '<p><strong>Tickets TBA</strong></p>' : ''}
               ${ev.link ? `<p><a href="${ev.link}" target="_blank">Link</a></p>` : ''}
               <div class="actions">
                 <a class="btn" href="${googleCalUrl({
