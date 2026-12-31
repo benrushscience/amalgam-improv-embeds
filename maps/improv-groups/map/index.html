@@ -46,6 +46,7 @@
         <div class="filter-title">Filter Groups</div>
       </div>
       <div class="filter-panel-actions">
+        <button type="button" id="categoryHelpBtn" aria-label="Map category definitions" aria-haspopup="dialog" aria-controls="categoryHelpDialog">?</button>
         <button type="button" id="toggleFiltersBtn" aria-expanded="true" aria-controls="filterPanelBody">Hide</button>
         <button type="button" id="clearFiltersBtn">Reset</button>
       </div>
@@ -80,6 +81,33 @@
     </div>
   </div>
 </div>
+
+<!-- Category guide stays available when the filter controls are collapsed. -->
+<dialog id="categoryHelpDialog" aria-labelledby="categoryHelpTitle">
+  <div class="category-help-header">
+    <h2 id="categoryHelpTitle">Map category definitions</h2>
+    <form method="dialog">
+      <button type="submit" autofocus>Close</button>
+    </form>
+  </div>
+  <p>A listing can have more than one category.</p>
+  <dl>
+    <dt>Troupe/Act/Team</dt>
+    <dd>A group or act that performs improv. Some have a home venue, while others have no permanent home and perform at multiple locations.</dd>
+    <dt>Theater</dt>
+    <dd>A venue or theater company that presents improv. Theaters may also present other art forms, such as scripted plays, dance, or music.</dd>
+    <dt>Comedy Club</dt>
+    <dd>A venue for live comedy performances, including improv, stand-up, or sketch. Comedy clubs provide a stage for performers and do not offer courses.</dd>
+    <dt>Aggregator</dt>
+    <dd>An organization or resource that brings together multiple improv groups, events, or opportunities, such as a local improv hub, directory, or association.</dd>
+    <dt>Camp</dt>
+    <dd>A dedicated improv program that typically takes place over several days.</dd>
+    <dt>School</dt>
+    <dd>An organization or program that offers structured improv instruction through classes, courses, or workshops.</dd>
+    <dt>Other</dt>
+    <dd>An improv-related listing that falls outside the other categories, such as a workplace training provider or a community initiative.</dd>
+  </dl>
+</dialog>
 
 <div style="font-size:12px;color:#777;margin-top:6px;">Use the panel on the map to filter by category, country, state/region, or city.</div>
 
@@ -207,6 +235,7 @@
     flex-shrink: 0;
   }
 
+  #categoryHelpBtn,
   #toggleFiltersBtn,
   #clearFiltersBtn {
     background: rgba(255,255,255,0.10);
@@ -227,6 +256,7 @@
     box-shadow: 0 2px 0 rgba(189,0,91,0.7);
   }
 
+  #categoryHelpBtn:hover,
   #toggleFiltersBtn:hover,
   #clearFiltersBtn:hover {
     background: rgba(255,255,255,0.18);
@@ -236,10 +266,76 @@
     background: #fff2a0;
   }
 
+  #categoryHelpBtn:focus-visible,
   #toggleFiltersBtn:focus-visible,
   #clearFiltersBtn:focus-visible {
     outline: 2px solid rgba(255,255,255,0.7);
     outline-offset: 2px;
+  }
+
+  /* Category definitions dialog */
+  #categoryHelpBtn {
+    min-width: 34px;
+    padding-inline: 8px;
+  }
+
+  #categoryHelpDialog {
+    box-sizing: border-box;
+    width: min(480px, calc(100% - 24px));
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(14px, 4vw, 24px);
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    color: #202020;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.24);
+    font: 14px/1.45 var(--amalgam-body-font);
+  }
+
+  #categoryHelpDialog::backdrop {
+    background: rgba(32,32,32,0.55);
+  }
+
+  .category-help-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .category-help-header h2 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .category-help-header button {
+    padding: 7px 12px;
+    border: 1px solid rgba(32,32,32,0.18);
+    border-radius: 999px;
+    background: #FFE974;
+    color: #202020;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #categoryHelpDialog dl {
+    margin: 0;
+  }
+
+  #categoryHelpDialog dt {
+    font-weight: 700;
+  }
+
+  #categoryHelpDialog dd {
+    margin: 2px 0 10px;
+  }
+
+  #categoryHelpDialog dd:last-child {
+    margin-bottom: 0;
   }
 
   #filterPanelBody {
@@ -397,6 +493,16 @@
     background: #f4f4f4;
   }
 </style>
+
+<script>
+  // The guide can open independently of Leaflet and the map data request.
+  const categoryHelpButton = document.getElementById('categoryHelpBtn');
+  const categoryHelpDialog = document.getElementById('categoryHelpDialog');
+
+  categoryHelpButton.addEventListener('click', () => {
+    categoryHelpDialog.showModal();
+  });
+</script>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
